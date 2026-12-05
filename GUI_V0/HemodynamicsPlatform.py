@@ -31,6 +31,7 @@ sys.path.insert(0, '../QSSFil/QSS_IMG')
 # Import functions self-written
 from Modules_JZ.FilterMask import FilterMaskMain
 from Modules_JZ.BatchNIIDataPrepare import BatchNIIDataPrepareMain
+from Modules_JZ.BatchDCMDataPrepare import BatchDCMDataPrepareMain
 from Modules_JZ.BatchPTDataPrepare import BatchPTDataPrepareMain
 from Modules_YC.Centerline_Extraction import Centerline_ExtractionMain
 from Modules_JZ.CenterlineXsection import CenterlineXsectionMain
@@ -206,6 +207,12 @@ class GUIMain:
         self.ui.QStackedWidget_Module.addWidget(self.BatchNIIDataPrepareui.centralwidget)
         self.BatchNIIDataPrepare = BatchNIIDataPrepareMain.BatchNIIDataPrepare(
             UI=self.BatchNIIDataPrepareui, Hedys=self)
+
+        BatchDCMDataPrepareuiPath = re.sub('main.ui', 'BatchDCMDataPrepare.ui', uiPath)
+        self.BatchDCMDataPrepareui = QUiLoader().load(BatchDCMDataPrepareuiPath)
+        self.ui.QStackedWidget_Module.addWidget(self.BatchDCMDataPrepareui.centralwidget)
+        self.BatchDCMDataPrepare = BatchDCMDataPrepareMain.BatchDCMDataPrepare(
+            UI=self.BatchDCMDataPrepareui, Hedys=self)
 
         BatchPTDataPrepareuiPath = re.sub('main.ui', 'BatchPTDataPrepare.ui', uiPath)
         self.BatchPTDataPrepareui = QUiLoader().load(BatchPTDataPrepareuiPath)

@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>BatchDCMDataPrepareWindow</class>
+ <widget class="QMainWindow" name="BatchDCMDataPrepareWindow">
+  <property name="geometry"><rect><x>0</x><y>0</y><width>900</width><height>760</height></rect></property>
+  <property name="windowTitle"><string>Batch DCM Data Prepare</string></property>
+  <widget class="QWidget" name="centralwidget">
+   <layout class="QVBoxLayout" name="verticalLayout_BDDP">
+    <property name="leftMargin"><number>18</number></property>
+    <property name="topMargin"><number>18</number></property>
+    <property name="rightMargin"><number>18</number></property>
+    <property name="bottomMargin"><number>18</number></property>
+    <item>
+     <widget class="QLabel" name="Title_Label_BDDP">
+      <property name="font"><font><pointsize>12</pointsize><weight>75</weight><bold>true</bold></font></property>
+      <property name="text"><string>Batch DCM Data Prepare</string></property>
+      <property name="alignment"><set>Qt::AlignCenter</set></property>
+     </widget>
+    </item>
+    <item>
+     <widget class="QLabel" name="Description_Label_BDDP">
+      <property name="text"><string>Prepare one validated coronary CTA per patient folder for Batch Preprocessing. Original case names, source paths and preparation results are recorded in the manifest.</string></property>
+      <property name="wordWrap"><bool>true</bool></property>
+     </widget>
+    </item>
+    <item>
+     <widget class="QGroupBox" name="Paths_Group_BDDP">
+      <property name="title"><string>Input and output</string></property>
+      <layout class="QGridLayout" name="pathsGridLayout_BDDP">
+       <item row="0" column="0"><widget class="QLabel" name="InputFolder_Label_BDDP"><property name="text"><string>DICOM input folder</string></property></widget></item>
+       <item row="0" column="1"><widget class="QLineEdit" name="InputFolder_Txt_BDDP"><property name="text"><string>E:\ZJ</string></property></widget></item>
+       <item row="0" column="2"><widget class="QPushButton" name="InputBrowse_Btn_BDDP"><property name="text"><string>Browse...</string></property></widget></item>
+       <item row="1" column="0"><widget class="QLabel" name="OutputFolder_Label_BDDP"><property name="text"><string>Output parent folder</string></property></widget></item>
+       <item row="1" column="1"><widget class="QLineEdit" name="OutputFolder_Txt_BDDP"><property name="text"><string>E:\ZJ_process</string></property><property name="placeholderText"><string>0_Initial_Segmentation will be created here</string></property></widget></item>
+       <item row="1" column="2"><widget class="QPushButton" name="OutputBrowse_Btn_BDDP"><property name="text"><string>Browse...</string></property></widget></item>
+       <item row="2" column="0"><widget class="QLabel" name="Overrides_Label_BDDP"><property name="text"><string>Series overrides CSV</string></property></widget></item>
+       <item row="2" column="1"><widget class="QLineEdit" name="Overrides_Txt_BDDP"><property name="placeholderText"><string>Optional: select a study or alternative cardiac phase</string></property></widget></item>
+       <item row="2" column="2"><widget class="QPushButton" name="OverridesBrowse_Btn_BDDP"><property name="text"><string>Browse...</string></property></widget></item>
+      </layout>
+     </widget>
+    </item>
+    <item>
+     <widget class="QGroupBox" name="Options_Group_BDDP">
+      <property name="title"><string>Batch options</string></property>
+      <layout class="QGridLayout" name="optionsGridLayout_BDDP">
+       <item row="0" column="0"><widget class="QLabel" name="CasesPerBatch_Label_BDDP"><property name="text"><string>Cases per batch</string></property></widget></item>
+       <item row="0" column="1"><widget class="QSpinBox" name="CasesPerBatch_SB_BDDP"><property name="minimum"><number>1</number></property><property name="maximum"><number>100</number></property><property name="value"><number>100</number></property></widget></item>
+       <item row="0" column="2"><widget class="QLabel" name="CaseLimit_Label_BDDP"><property name="text"><string>Case limit (0 = all)</string></property></widget></item>
+       <item row="0" column="3"><widget class="QSpinBox" name="CaseLimit_SB_BDDP"><property name="maximum"><number>100000</number></property><property name="value"><number>0</number></property></widget></item>
+       <item row="1" column="0"><widget class="QLabel" name="Workers_Label_BDDP"><property name="text"><string>Parallel workers</string></property></widget></item>
+       <item row="1" column="1"><widget class="QSpinBox" name="Workers_SB_BDDP"><property name="toolTip"><string>Prepare independent patient folders in parallel. Each worker uses one ITK thread. Available memory may limit simultaneous conversions.</string></property><property name="minimum"><number>1</number></property><property name="maximum"><number>24</number></property><property name="value"><number>24</number></property></widget></item>
+       <item row="2" column="0" colspan="4"><widget class="QCheckBox" name="Reprepare_CB_BDDP"><property name="text"><string>Allow re-preparation when the selected series or source DICOM changes</string></property><property name="toolTip"><string>Preserve the previous CTA and invalidate downstream completion for changed inputs.</string></property><property name="checked"><bool>false</bool></property></widget></item>
+      </layout>
+     </widget>
+    </item>
+    <item>
+     <layout class="QHBoxLayout" name="actionsLayout_BDDP">
+      <item><widget class="QPushButton" name="Prepare_Btn_BDDP"><property name="text"><string>Prepare</string></property></widget></item>
+      <item><widget class="QPushButton" name="Stop_Btn_BDDP"><property name="enabled"><bool>false</bool></property><property name="text"><string>Stop after active cases</string></property></widget></item>
+     </layout>
+    </item>
+    <item><widget class="QProgressBar" name="ProgressBar_BDDP"><property name="value"><number>0</number></property><property name="format"><string>%p%</string></property></widget></item>
+    <item><widget class="QLabel" name="Progress_Label_BDDP"><property name="text"><string>Ready</string></property><property name="wordWrap"><bool>true</bool></property></widget></item>
+    <item><widget class="QLabel" name="Timing_Label_BDDP"><property name="text"><string>Elapsed: 00:00:00 | ETA: estimating...</string></property><property name="wordWrap"><bool>true</bool></property></widget></item>
+    <item><widget class="QPlainTextEdit" name="Summary_Txt_BDDP"><property name="readOnly"><bool>true</bool></property><property name="placeholderText"><string>Preparation results will appear here. See the manifest for case names, source paths, selected series and failure reasons.</string></property></widget></item>
+   </layout>
+  </widget>
+ </widget>
+ <resources/>
+ <connections/>
+</ui>
